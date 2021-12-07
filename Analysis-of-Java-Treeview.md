@@ -23,4 +23,16 @@ After the DataModel is set,
 * selection objects are set up to manage gene and array selections
 * the views are populated according to the configNode. If there are no views specified, a Dendroview is added.
 
+## MainPanel interface
+
+Plugins provide PluginFactory classes which expose a restorePlugin method that returns a MainPanel. MainPanels expose the following functionality
+* populate analysis, settings and export menus
+* scroll to indicated arrays and genes
+* export
+* expected to implement JComponent (will be cast to JComponent later)
+
+There is a special MainPanel called LinkedPanel which ecapsulates multiple MainPanels and also 
+* allows the MainPanels to be "popped out" into their own windows. 
+* allows additional MainPanels to be added via Analysis menu
+* delegates populating the Settings and Export menu to the loaded plugins
 
