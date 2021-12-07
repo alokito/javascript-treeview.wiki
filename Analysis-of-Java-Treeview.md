@@ -10,3 +10,17 @@ The main entrypoint is the LinkedViewApp class. This does the following
 * Otherwise a new window is displayed
 
 That is kind of it for app startup. The LinkedViewFrame handles loading of the FileSet and provides the data to the plugins.
+
+## LinkedViewFrame FileSet Loading
+
+Fileset loading is handled separately for Knn vs regular filesets. 
+* loadFileSet will load FileSet into a TVModel, potentially deep copying a ConfigNode
+* There is an elaborate TVModelLoader2 class to handle the progress bars during loading
+* loadKnnModel is similar, but relies on a subclass of TVModelLoader2 to create a KnnModel which extends TVModel and implements DataModel
+
+After the DataModel is set,
+* extractors are defined to generate urls for gene and array links
+* selection objects are set up to manage gene and array selections
+* the views are populated according to the configNode. If there are no views specified, a Dendroview is added.
+
+
