@@ -36,3 +36,7 @@ There is a special MainPanel called LinkedPanel which ecapsulates multiple MainP
 * allows additional MainPanels to be added via Analysis menu
 * delegates populating the Settings and Export menu to the loaded plugins
 
+# Dendroview Plugin
+
+The most familiar interface to most users is actually provided by the Dendroview plugin.
+
